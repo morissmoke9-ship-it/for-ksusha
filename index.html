@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сюрприз для Ксюши от Дани</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', 'Segoe UI', Roboto, sans-serif; }
+        html, body { height: 100%; overflow: hidden; }
+        body { background: linear-gradient(135deg, #fff0f3, #ffccd5, #ffb3c6); background-size: 400% 400%; animation: gradientBG 15s ease infinite; display: flex; justify-content: center; align-items: center; perspective: 1000px; }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .hearts-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .heart-particle { position: absolute; color: #ff4d6d; font-size: 20px; animation: fall linear infinite; opacity: 0.6; }
+        @keyframes fall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 0; } 10% { opacity: 0.7; } 90% { opacity: 0.7; } 100% { transform: translateY(105vh) rotate(360deg); opacity: 0; } }
+        .container { width: 95%; max-width: 550px; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-radius: 40px; padding: 45px 35px; box-shadow: 0 20px 50px rgba(255, 77, 109, 0.25), inset 0 0 20px rgba(255, 255, 255, 0.5); border: 2px solid rgba(255, 204, 213, 0.7); text-align: center; z-index: 10; transition: all 0.4s ease; }
+        .page { display: none; animation: fadeIn scaleUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+        h1 { color: #ff4d6d; font-size: 2.8rem; margin-bottom: 15px; font-weight: 800; text-shadow: 2px 2px 4px rgba(255, 77, 109, 0.15); }
+        h2 { color: #ff3366; font-size: 2rem; margin-bottom: 20px; font-weight: 700; }
+        p { color: #594145; font-size: 1.15rem; line-height: 1.6; margin-bottom: 25px; }
+        .btn { background: linear-gradient(45deg, #ff4d6d, #ff758f); color: white; border: none; padding: 16px 40px; font-size: 1.15rem; font-weight: bold; border-radius: 50px; cursor: pointer; box-shadow: 0 6px 20px rgba(255, 77, 109, 0.4); transition: all 0.3s ease; outline: none; display: inline-block; }
+        .btn:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 10px 25px rgba(255, 77, 109, 0.6); }
+        .btn:active { transform: translateY(-1px); }
+        .welcome-glow { position: relative; display: inline-block; margin-bottom: 25px; }
+        .main-heart { font-size: 95px; color: #ff4d6d; animation: heartbeat 1.2s infinite; filter: drop-shadow(0 0 15px rgba(255, 77, 109, 0.6)); }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.15); } 40% { transform: scale(1.05); } 60% { transform: scale(1.2); } }
+        .subtitle { font-size: 1.25rem; color: #ff5c7a; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 25px; }
+        .letter-box { background: linear-gradient(to bottom, #fff5f7, #ffffff); padding: 30px 25px; border-radius: 25px; border: 2px solid #ffe5ec; border-left: 6px solid #ff4d6d; text-align: left; margin-bottom: 25px; height: 360px; overflow-y: auto; box-shadow: inset 0 2px 10px rgba(0,0,0,0.02); }
+        .letter-box::-webkit-scrollbar { width: 6px; }
+        .letter-box::-webkit-scrollbar-track { background: #fff5f7; border-radius: 10px; }
+        .letter-box::-webkit-scrollbar-thumb { background: #ffb3c6; border-radius: 10px; }
+        .letter-box::-webkit-scrollbar-thumb:hover { background: #ff4d6d; }
+        .letter-box p { margin-bottom: 18px; font-style: italic; font-size: 1.1rem; color: #4a3538; }
+        .reason-box { min-height: 100px; display: flex; align-items: center; justify-content: center; background: #fff; border: 2px dashed #ff758f; border-radius: 20px; padding: 20px; margin-bottom: 30px; font-weight: 600; font-size: 1.2rem; color: #ff4d6d; box-shadow: 0 5px 15px rgba(255, 117, 143, 0.1); transition: all 0.3s ease; }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="container">
+        
+        <div class="page active" id="page1">
+            <div class="welcome-glow"><div class="main-heart">❤️</div></div>
+            <h1>Для Ксюши</h1>
+            <div class="subtitle">Самой прекрасной девочке ✨</div>
+            <p>Я создал это уютное место в интернете специально для тебя. Здесь спрятано то, что я очень давно хотел тебе сказать. Нажми кнопку, чтобы открыть секрет...</p>
+            <button class="btn" onclick="nextPage(2)">Открыть сюрприз 🌸</button>
+        </div>
+
+        <div class="page" id="page2">
+            <h2>Моё письмо для тебя</h2>
+            <div class="letter-box">
+                <p>Любимая Ксюша, привет! ❤️</p>
+                <p>Я решил сделать для тебя этот сайт, чтобы в очередной раз напомнить, как сильно ты мне дорога. Мы вместе уже целых 8 месяцев, и я могу с уверенностью сказать, что это время стало самым счастливым и ярким периодом в моей жизни.</p>
+                <p>Ты невероятно красивая, безумно добрая, милая и весёлая девочка. Твой смех мгновенно поднимает мне настроение, даже если день не задался, а от твоей улыбки становится тепло на душе. С каждым днём я привязываюсь к тебе всё сильнее и сильнее, и уже просто не представляю свои будни без наших разговоров.</p>
+                <p>Я ценю абсолютно каждую минуту, которую мы проводим вместе. Спасибо тебе за твою искренность, за твою нереальную поддержку, за понимание и за ту заботу, которую ты мне даришь. Ты вдохновляешь меня становиться лучше.</p>
+                <p>Пусть между нами есть небольшая разница в возрасте — мне 16, а тебе 13 — для меня это совсем не важно. Настоящие чувства не смотрят на цифры. Главное — то, как сильно колотится сердце, когда я думаю о тебе. Я очень дорожу нашими отношениями и сделаю всё, чтобы ты всегда улыбалась.</p>
+                <p>Твой Даня, который всегда рядом. Люблю тебя безумно! 🥰</p>
+            </div>
+            <button class="btn" onclick="nextPage(3)">Пошли дальше! ✨</button>
+        </div>
+
+        <div class="page" id="page3">
+            <h2>Почему ты лучшая?</h2>
+            <p>Нажимай на кнопку, чтобы узнать одну из причин, почему я от тебя без ума!</p>
+            <div class="reason-box" id="reasonText">Нажми кнопку ниже... 👇</div>
+            <button class="btn" onclick="generateReason()" style="margin-bottom: 20px;">Узнать причину</button>
+            <br>
+            <button class="btn" onclick="nextPage(1)" style="background: #a2a2a2; box-shadow: none; padding: 10px 25px; font-size: 0.95rem;">В самое начало ↩️</button>
+        </div>
+
+    </div>
+
+    <script>
+        let lastIndex = -1;
+        const reasons = [
+            "У тебя самая милая и искренняя улыбка во всей вселенной! 😊",
+            "Ты умеешь поднимать мне настроение, просто написав привет 🧸",
+            "Твои глаза невероятно красивые, я могу смотреть в них вечно 💖",
+            "Мне безумно дорого абсолютно всё время, проведённое с тобой ⏳",
+            "Мы уже 8 месяцев рядом, и я хочу, чтобы мы были вместе ещё очень долго ♾️",
+            "Ты очень заботливая, нежная и добрая девочка 🌸",
+            "Я искренне обожаю твой смех, он заряжает меня позитивом! ✨",
+            "С тобой я могу быть настоящим собой и не притворяться 🤍",
+            "Ты понимаешь меня так, как не понимает никто другой в этом мире 🎀",
+            "Твой голос — самый приятный звук, который я готов слушать бесконечно 🎵",
+            "Ты умеешь делать даже самый скучный день особенным и весёлым 🥰"
+        ];
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+        }
+        function createHeart() {
+            const container = document.getElementById('heartsBg');
+            if(!container) return;
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            const types = ['❤️', '💖', '💗', '✨', '🌸', '💕'];
+            heart.innerText = types[Math.floor(Math.random() * types.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            heart.style.fontSize = Math.random() * 12 + 16 + 'px';
+            container.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 7000);
+        }
+        setInterval(createHeart, 350);
+        function generateReason() {
+            const box = document.getElementById('reasonText');
+            let idx;
+            do { idx = Math.floor(Math.random() * reasons.length); } while (idx === lastIndex);
+            lastIndex = idx;
+            box.style.transform = 'scale(0.95)';
+            box.style.opacity = '0';
+            setTimeout(() => {
+                box.innerText = reasons[idx];
+                box.style.transform = 'scale(1)';
+                box.style.opacity = '1';
+            }, 150);
+        }
+    </script>
+</body>
+</html>
